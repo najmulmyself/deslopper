@@ -19,11 +19,18 @@ const ease = (t: number) => 1 - Math.pow(1 - t, 4);
  * left of the line is what we hand back, right of it is what the client sent.
  */
 export function Compare({ before, after, label, settle = 64, className = "" }: Props) {
-  const [pos, setPos] = useState(0);
+  const [pos, setPos] = useState(settle);
   const frame = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const played = useRef(false);
   const raf = useRef(0);
+  const openingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  const stopOpening = () => {
+    played.current = true;
+    clearTimeout(openingTimer.current);
+    cancelAnimationFrame(raf.current);
+  };
 
   // Opening move: the pencil sweeps left to right, cleaning as it goes, then eases back so both sides show
   const play = useCallback((settleAt: number) => {
@@ -58,7 +65,7 @@ export function Compare({ before, after, label, settle = 64, className = "" }: P
         if (entry.isIntersecting && !played.current) {
           played.current = true;
           if (reduce) setPos(settle);
-          else window.setTimeout(() => play(settle), 250);
+          else openingTimer.current = setTimeout(() => play(settle), 250);
           io.disconnect();
         }
       },
@@ -67,6 +74,7 @@ export function Compare({ before, after, label, settle = 64, className = "" }: P
     io.observe(el);
     return () => {
       io.disconnect();
+      clearTimeout(openingTimer.current);
       cancelAnimationFrame(raf.current);
     };
   }, [settle, play]);
@@ -78,7 +86,7 @@ export function Compare({ before, after, label, settle = 64, className = "" }: P
   };
 
   return (
-    <div className={`flex flex-col items-center gap-3 ${className}`}>
+    <div className={`flex min-w-0 flex-col items-center gap-3 ${className}`}>
       <div className="flex w-[300px] justify-between font-mono text-[12px] leading-4 text-ink-3">
         <span>After</span>
         <span>Before</span>
@@ -87,8 +95,9 @@ export function Compare({ before, after, label, settle = 64, className = "" }: P
         ref={frame}
         className="relative h-[612px] w-[300px] touch-pan-y select-none rounded-[48px] bg-ink p-[10px] shadow-[0_24px_48px_-16px_rgb(31_27_22/0.35),0_2px_4px_rgb(31_27_22/0.12)]"
         onPointerDown={(e) => {
+          if (e.button !== 0) return;
           dragging.current = true;
-          cancelAnimationFrame(raf.current);
+          stopOpening();
           e.currentTarget.setPointerCapture(e.pointerId);
           fromPointer(e.clientX);
         }}
@@ -123,10 +132,17 @@ export function Compare({ before, after, label, settle = 64, className = "" }: P
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(pos)}
-            className="pointer-events-auto absolute top-1/2 left-0 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-pencil text-white shadow-[0_2px_8px_rgb(31_27_22/0.25),inset_0_1px_0_rgb(255_255_255/0.18)] transition-transform duration-150 ease-out active:scale-[0.96]"
+            aria-valuetext={`${Math.round(pos)}% after redesign`}
+            aria-orientation="horizontal"
+            className="pointer-events-auto absolute top-1/2 left-0 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-transparent bg-pencil bg-clip-padding text-white transition-transform duration-150 ease-out motion-safe:active:scale-[0.96]"
             onKeyDown={(e) => {
+              if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+              e.preventDefault();
+              stopOpening();
               if (e.key === "ArrowLeft") setPos((p) => Math.max(0, p - 5));
               if (e.key === "ArrowRight") setPos((p) => Math.min(100, p + 5));
+              if (e.key === "Home") setPos(0);
+              if (e.key === "End") setPos(100);
             }}
           >
             <ChevronsLeftRight size={16} strokeWidth={1.5} />

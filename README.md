@@ -19,6 +19,9 @@ npm run build && npm start
 - Before/after phone screens: `src/components/screens/`
 - Colours and fonts: `src/app/globals.css` (`@theme` block) and `src/app/layout.tsx`
 
+Fonts are self-hosted from the pinned Fontsource packages using `next/font/local`;
+builds do not need access to Google Fonts.
+
 ## Brand
 
 - Mark: the AI sparkle, struck out with a red pencil (`src/components/Logo.tsx`, favicon in `src/app/icon.svg`)
@@ -34,3 +37,17 @@ npm run build && npm start
 ## Skills
 
 `.claude/skills/` vendors [unslop](https://github.com/heydamir/unslop) and [reanimate](https://github.com/NiazMorshed2007/reanimate). See `.claude/skills/README.md`.
+
+Motion Brew is integrated through individual package imports for the hero pen
+annotation, primary action, and FAQ. Tailwind scans its distribution from
+`src/app/globals.css`. The local usage skill is
+`.claude/skills/motion-brew/SKILL.md`; it is a project-authored adapter to the
+official library, which publishes an MCP integration rather than a standalone
+skill. Register the official MCP globally with:
+
+```bash
+codex mcp add motion-brew --url https://motion-brew.com/mcp
+```
+
+The MCP endpoint needs network access to `motion-brew.com`. Installed components
+run locally and do not contact the MCP server at runtime.

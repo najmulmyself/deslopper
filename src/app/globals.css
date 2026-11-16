@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../../node_modules/motion-brew/dist";
 
 /*
   Direction
@@ -49,6 +50,57 @@ body {
   outline: 2px solid var(--color-pencil);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Keep Motion Brew interactions on the studio's paper-and-pencil palette. */
+.studio-button {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  --tw-ring-color: var(--color-pencil);
+  --tw-ring-offset-color: var(--color-paper);
+}
+.studio-button:hover {
+  background: #35302a;
+}
+
+.studio-faq {
+  width: 100%;
+  gap: 0;
+  border-top: 1px solid var(--color-line-strong);
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+.studio-faq > div {
+  border-bottom: 1px solid var(--color-line-strong);
+  border-radius: 0;
+  background: transparent;
+}
+.studio-faq h3 > button {
+  min-height: 76px;
+  border-radius: 0;
+  padding: 20px 0;
+  color: var(--color-ink);
+  font-size: 17px;
+  line-height: 24px;
+  --tw-ring-color: var(--color-pencil);
+}
+.studio-faq h3 > button[aria-expanded="true"] {
+  color: var(--color-pencil);
+}
+.studio-faq h3 > button > span {
+  background: var(--color-raised);
+  color: var(--color-ink-2);
+}
+.studio-faq h3 > button[aria-expanded="true"] > span {
+  background: var(--color-pencil);
+  color: var(--color-card);
+}
+.studio-faq [role="region"] > div {
+  padding: 0 36px 24px 0;
+  color: var(--color-ink-2);
+  font-size: 15px;
+  line-height: 24px;
 }
 
 /* Red pencil strike that draws itself when its parent gets .is-in */
@@ -125,5 +177,14 @@ body {
   .logo-slash {
     transition: none;
     animation: none;
+  }
+  .studio-button,
+  .studio-button *,
+  .studio-faq * {
+    transition: none !important;
+  }
+  .studio-button,
+  .studio-button * {
+    transform: none !important;
   }
 }

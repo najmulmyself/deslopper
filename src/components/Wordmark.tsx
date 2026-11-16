@@ -46,7 +46,7 @@ export function Wordmark() {
     };
   }, []);
 
-  const word = "text-[clamp(64px,18.5vw,232px)] leading-[0.9] font-medium tracking-[-0.045em] whitespace-nowrap";
+  const word = "text-[clamp(52px,18.5vw,232px)] leading-[0.9] font-medium tracking-[-0.045em] whitespace-nowrap";
   const slot = "ml-[0.06em] inline-flex w-[0.62em] items-center justify-center align-[0.08em]";
 
   return (
