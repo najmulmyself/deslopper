@@ -5,21 +5,21 @@ import { site } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto max-w-[1200px] px-4 pt-20 sm:px-8 lg:pt-28">
+      <div className="mx-auto max-w-[1200px] px-4 pt-10 sm:px-8 lg:pt-20">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <h2 className="max-w-[560px] font-serif text-[40px] leading-[1.05] tracking-[-0.01em] text-balance sm:text-[56px]">
             Send us the screen you&apos;re least proud of
           </h2>
           <a
             href={site.bookingUrl}
-            className="group flex h-12 w-fit shrink-0 items-center gap-2 rounded-[10px] bg-ink px-5 text-[15px] font-medium text-paper transition-colors duration-150 hover:bg-[#35302a]"
+            className="group flex h-12 w-fit shrink-0 items-center gap-2 rounded-[10px] bg-ink px-5 text-[15px] font-medium text-paper transition-colors duration-150 hover:bg-ink-hover"
           >
             Send your screens
             <ArrowRight size={16} strokeWidth={1.5} className="transition-transform duration-150 ease-out group-hover:translate-x-0.5" />
           </a>
         </div>
 
-        <div className="mt-20 overflow-hidden pt-4 pb-10 lg:mt-28">
+        <div className="mt-12 overflow-hidden pt-4 pb-10 lg:mt-16">
           <Wordmark />
         </div>
 
